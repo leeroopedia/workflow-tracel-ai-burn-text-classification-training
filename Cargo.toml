@@ -1,0 +1,51 @@
+[package]
+name = "burn-text-classification"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Transformer-based text classification training and inference using the Burn deep learning framework"
+readme = "README.md"
+publish = false
+
+[features]
+default = ["ndarray"]
+ndarray = ["burn/ndarray"]
+ndarray-blas-netlib = ["burn/ndarray", "burn/blas-netlib"]
+ndarray-blas-openblas = ["burn/ndarray", "burn/openblas"]
+ndarray-blas-accelerate = ["burn/ndarray", "burn/accelerate"]
+tch-cpu = ["burn/tch"]
+tch-gpu = ["burn/tch"]
+wgpu = ["burn/wgpu"]
+cuda = ["burn/cuda"]
+rocm = ["burn/rocm"]
+vulkan = ["burn/vulkan"]
+metal = ["burn/metal"]
+
+[dependencies]
+burn = { version = "0.16", features = [
+    "train",
+    "tui",
+    "sqlite-bundled",
+    "metrics",
+    "ndarray",
+    "autotune",
+    "fusion",
+    "std",
+], default-features = false }
+
+tokenizers = { version = "0.22", default-features = false, features = [
+    "onig",
+    "http",
+] }
+
+derive-new = "0.7"
+serde = { version = "1", features = ["std", "derive"] }
+log = "0.4"
+
+[[example]]
+name = "train-ag-news"
+path = "examples/train_ag_news.rs"
+
+[[example]]
+name = "infer-ag-news"
+path = "examples/infer_ag_news.rs"
